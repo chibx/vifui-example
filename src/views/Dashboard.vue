@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import TaskCard, { type Task } from '@/components/TaskCard.vue'
 import {
+    AccordionBody,
     AccordionContent,
     AccordionHeader,
     AccordionIndicator,
@@ -219,6 +220,21 @@ onMounted(() => {
                             class="p-4 border-b border-gray-100 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/50">
                             <h2 class="font-semibold text-gray-900 dark:text-white">Categories</h2>
                         </div>
+                        <!-- <AccordionItem value="item-1">
+              <AccordionHeader>
+                <AccordionTrigger>
+                  What is VifUI?
+                  <AccordionIndicator />
+                </AccordionTrigger>
+              </AccordionHeader>
+              <AccordionContent>
+                <AccordionBody>
+                  VifUI is a modern Vue 3 component library inspired by Vuesax,
+                  built with Tailwind CSS and focused on beautiful, accessible
+                  components.
+                </AccordionBody>
+              </AccordionContent>
+            </AccordionItem> -->
                         <AccordionRoot type="single" collapsible class="divide-y divide-gray-100 dark:divide-gray-700">
                             <AccordionItem v-for="category in categories" :key="category" :value="category">
                                 <AccordionHeader>
@@ -233,7 +249,9 @@ onMounted(() => {
                                     </AccordionTrigger>
                                 </AccordionHeader>
                                 <AccordionContent>
-                                    Tasks related to {{ category }} work stream.
+                                    <AccordionBody>
+                                        Tasks related to {{ category }} work stream.
+                                    </AccordionBody>
                                 </AccordionContent>
                             </AccordionItem>
                         </AccordionRoot>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Badge, Button, CardRoot as Card } from '@vifui/core'
+import { Badge, Button, CardBody, CardFooter, CardHeader, CardRoot } from '@vifui/core'
 import { computed } from 'vue'
 
 export interface Task {
@@ -64,52 +64,70 @@ const handleDelete = () => {
 </script>
 
 <template>
+    <!-- <CardRoot>
+            <CardHeader>
+              <h3>{{ variant.label }} Card</h3>
+            </CardHeader>
+            <CardBody>
+              This is a {{ variant.label }} variant card with default styling
+              and layout.
+            </CardBody>
+            <CardFooter>
+              <Button size="sm">Learn More</Button>
+            </CardFooter>
+          </CardRoot> -->
     <!-- Wrapper that replaces the classes previously on <Card> -->
     <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-lg shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 p-5 border-l-4"
         :class="statusConfig.borderClass">
-        <Card>
+        <CardRoot>
             <div class="flex flex-col h-full">
                 <!-- Header -->
-                <div class="flex items-start justify-between gap-3 mb-3">
-                    <Badge :color="statusConfig.color" variant="soft" size="sm">
-                        <span class="font-medium px-2.5">{{ statusConfig.label }}</span>
-                    </Badge>
+                <CardHeader>
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <Badge :color="statusConfig.color" variant="soft" size="sm">
+                            <span class="font-medium px-2.5">{{ statusConfig.label }}</span>
+                        </Badge>
 
-                    <Badge color="brand" variant="outline" size="sm">
-                        <span class="text-xs opacity-75">{{ task.category }}</span>
-                    </Badge>
-                </div>
+                        <Badge color="brand" variant="outline" size="sm">
+                            <span class="text-xs opacity-75">{{ task.category }}</span>
+                        </Badge>
+                    </div>
+                </CardHeader>
 
-                <!-- Content -->
-                <div class="flex-1 mb-6">
-                    <h3
-                        class="text-lg font-bold text-gray-900 dark:text-white leading-tight mb-2 group-hover:text-brand-600 transition-colors">
-                        {{ task.title }}
-                    </h3>
-                    <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed line-clamp-2">
-                        {{ task.description }}
-                    </p>
-                </div>
+                <CardBody>
+                    <!-- Content -->
+                    <div class="flex-1 mb-6">
+                        <h3
+                            class="text-lg font-bold text-gray-900 dark:text-white leading-tight mb-2 group-hover:text-brand-600 transition-colors">
+                            {{ task.title }}
+                        </h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed line-clamp-2">
+                            {{ task.description }}
+                        </p>
+                    </div>
+                </CardBody>
 
-                <!-- Actions -->
-                <div class="flex items-center gap-3 pt-4 border-t border-gray-50 dark:border-gray-700/50 mt-auto">
-                    <Button size="sm" variant="ghost" color="brand">
-                        <span
-                            class="flex-1 text-xs font-medium py-2.5 block text-center hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-brand-900/20">
-                            {{ task.status === 'completed' ? 'Reopen' : 'Advance' }}
-                        </span>
-                    </Button>
+                <CardFooter>
+                    <!-- Actions -->
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-50 dark:border-gray-700/50 mt-auto">
+                        <Button size="sm" variant="ghost" color="brand">
+                            <span
+                                class="flex-1 text-xs font-medium py-2.5 block text-center hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-brand-900/20">
+                                {{ task.status === 'completed' ? 'Reopen' : 'Advance' }}
+                            </span>
+                        </Button>
 
-                    <div class="w-px h-4 bg-gray-200 dark:bg-gray-700"></div>
+                        <div class="w-px h-4 bg-gray-200 dark:bg-gray-700"></div>
 
-                    <Button size="sm" variant="ghost" color="danger">
-                        <span
-                            class="text-xs font-medium px-3 py-2.5 block text-center text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">
-                            Delete
-                        </span>
-                    </Button>
-                </div>
+                        <Button size="sm" variant="ghost" color="danger">
+                            <span
+                                class="text-xs font-medium px-3 py-2.5 block text-center text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">
+                                Delete
+                            </span>
+                        </Button>
+                    </div>
+                </CardFooter>
             </div>
-        </Card>
+        </CardRoot>
     </div>
 </template>
